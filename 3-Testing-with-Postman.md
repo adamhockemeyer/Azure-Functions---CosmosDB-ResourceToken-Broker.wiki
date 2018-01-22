@@ -4,6 +4,8 @@ For simple testing, I'm going to use Postman to demonstrate exchanging an Azure 
 
 It should be noted that typically a client sdk such as the [Microsoft.Azure.Mobile.Client](https://www.nuget.org/packages/Microsoft.Azure.Mobile.Client/) would typically handle redirecting you to the appropriate login url (based on what you selected) and take care of retrieving the token from the result.
 
+### Login
+
 To be able to login to our functions that we previously added authentication to, we can open a browser and type the following into the url:
 * https://{function-url}/.auth/login/{provider}
 
@@ -26,9 +28,13 @@ You will want to copy authenticationToken and pass it in the header of our Postm
 
 ![Login Result](https://github.com/adamhockemeyer/Azure-Functions---CosmosDB-ResourceToken-Broker/blob/master/images/1-Authentication-Success-EasyAuth-Token.PNG)
 
+### Get the Authentication Token
+
 Now that you have your authentication token, you can use this to call resources that have been protected in Azure using the "Authentication\Authorization" page that we saw in the setup of our Function App.
 
 By using the "Authentication\Authorization", we need to pass this token a certain way in order for the pipeline to detect that the request has been authenticated.  Azure uses a plain header (read: not Authentication header) called key "x-zumo-auth" along with the value of the decoded token (starting with "ey") as described above.
+
+### Get Details with the Token
 
 With Postman, we can setup the header, and call /.auth/me, another special url that is setup since we have enabled the "Authentication\Authorization".  This url will give additional information and claims about you as the user logged in.
 
