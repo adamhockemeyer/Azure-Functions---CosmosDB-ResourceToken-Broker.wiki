@@ -1,1 +1,2 @@
-Welcome to the Azure-Functions---CosmosDB-ResourceToken-Broker wiki!
+# Using Azure Functions as a ResourceToken Broker for Cosmos DB
+
