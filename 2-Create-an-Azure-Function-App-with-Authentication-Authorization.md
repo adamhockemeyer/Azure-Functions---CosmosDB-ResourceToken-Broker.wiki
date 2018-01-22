@@ -32,6 +32,12 @@ We have 4 values that our Function App code is using:
 
 ![Function App - Application Settings](https://github.com/adamhockemeyer/Azure-Functions---CosmosDB-ResourceToken-Broker/blob/master/images/Functions-App-Settings.PNG)
 
+Finally you can use the code in this repository to publish to your Functions App!  
+
+Congratulations, you now have an Azure Function that will serve up a resource token that your users can directly use to call Cosmos DB.
+
 ![Function App - Publish as Existing App](https://github.com/adamhockemeyer/Azure-Functions---CosmosDB-ResourceToken-Broker/blob/master/images/Function-App-Publish.PNG)
+
+Once your functions have been published to your Azure Functions account, you can expand the "Functions" node on the left and see the new functions that appear.  Our example includes the main CosmosDBResourceToken function, as well as a couple example functions to add and get dog's to show how only a user with the correct permissions and resource token will be able to access items in the partition that is associated to them.
 
 ![Portal After Publish](https://github.com/adamhockemeyer/Azure-Functions---CosmosDB-ResourceToken-Broker/blob/master/images/Functions-Azure-Portal.PNG)
