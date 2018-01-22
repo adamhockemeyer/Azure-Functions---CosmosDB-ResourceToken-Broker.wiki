@@ -46,4 +46,18 @@ If we scroll towards the bottom of the JSON result, you will see a property of "
 
 ![Postman Auth User ID](https://github.com/adamhockemeyer/Azure-Functions---CosmosDB-ResourceToken-Broker/blob/master/images/1-Postman-Auth-Me-UserId.PNG)
 
+### Get Cosmos DB Resource Token
+
+Finally!  We can use the authentication token we received from login in to call our "CosmosDBResourceToken" function which returns us a resource token that the client app can then use to make calls to Cosmos DB directly.
+
+The resource token is used by the client sdk to make calls to Cosmos DB based on the permissions that the resource token has for the user.
+
+The object received back from our function include the resource token that we got from Cosmos DB, as well as some helper information such as when the resource token expires (unix epoch time) and the userid of who the token is for.
+
+**Note 1: Ensure that the resource token has the word "resource" in it and not "master".  If you gave a user a "master" key, they would potentially have the ability to do any administrative (add/delete) tasks, similar to the Azure portal.**
+
+**Note 2: Notice the "code" query string parameter.  If you have enabled "function" authentication for your function app, you will need to get your function code from the settings in the portal.  This is a code that is appended to function calls to add as an additional layer against unwanted requests.  "anonymous" authentication would not require this code to be in the query string.**
+
+![Get Resource Token](https://github.com/adamhockemeyer/Azure-Functions---CosmosDB-ResourceToken-Broker/blob/master/images/1-CosmosDB-Resource-Token.PNG)
+
 The same access token that we decoded above could then be used to access any protected resource in our function app.  Note that this is just the "Authentication" part, which says that the user is can come in, but then you still will need to manage the "Authorization" part which allows the user to only access the information that they have permission to.
