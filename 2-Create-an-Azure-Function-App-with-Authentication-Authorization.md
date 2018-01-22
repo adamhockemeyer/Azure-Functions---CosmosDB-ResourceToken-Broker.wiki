@@ -29,6 +29,7 @@ We have 4 values that our Function App code is using:
 * cosmosDatabase - this is the name of the database that was created in the Cosmos DB account
 * cosmosCollection - this is the name of the collection in the database that was created
 * host - this is the url of the functions app itself, this is used to the user_id from the token that is passed in.
+* cosmosDBEndpoint - this isn't needed if you are using the connection string set in the 'myCosmosDB' in the first bullet.
 
 ![Function App - Application Settings](https://github.com/adamhockemeyer/Azure-Functions---CosmosDB-ResourceToken-Broker/blob/master/images/Functions-App-Settings.PNG)
 
