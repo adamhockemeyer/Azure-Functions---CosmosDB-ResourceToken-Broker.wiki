@@ -4,6 +4,11 @@ Now that we have our Cosmos DB account created, we need to create a a backend to
 
 Two of the more simple options include creating an App Service or creating a Functions App.  Both are great options, however, since the resource token can have a validity period for up to 5 hours, and most if not all other data access calls will be directly to Cosmos DB (thanks Resource Token!), we really just need something small and lightweight to serve up the resource token.  An Azure Function App will work perfect for this, since it can be billed at a consumption plan, meaning that if it isn't getting hit, you aren't paying for it, and it can easily scale without us needing to do anything (you want to handle your app showing up on Shark Tank right?).
 
+### Create a Function App
+
+***
+
+
 Head back to your [Azure Portal](portal.azure.com) if you aren't still their, and click "+ Add", search for "Function App", and lets create a new one.
 
 ![Search for 'Function App'](https://github.com/adamhockemeyer/Azure-Functions---CosmosDB-ResourceToken-Broker/blob/master/images/1-New-Function-App.PNG)
@@ -11,6 +16,11 @@ Head back to your [Azure Portal](portal.azure.com) if you aren't still their, an
 Pick a name for your Function App, resource group, etc, and make sure to select the "Consumption" plan, so we don't get charged when users aren't requesting tokens.  A storage account is created as well, and this is used for different types of Triggers within Azure Functions.
 
 ![Function App Creation Details](https://github.com/adamhockemeyer/Azure-Functions---CosmosDB-ResourceToken-Broker/blob/master/images/1-New-Function-App-Details.PNG)
+
+### Enable Authentication
+
+***
+
 
 Now that our Function App has been created, let's enable Authentication the easy way, by clicking on the Platform Features in your Functions App, and selecting "Authentication \ Authorization".
 
@@ -22,6 +32,11 @@ Use the information within the portal (help links) to setup the authentication y
 
 ![Authentication Details](https://github.com/adamhockemeyer/Azure-Functions---CosmosDB-ResourceToken-Broker/blob/master/images/Functions-Authentication-Details.PNG)
 
+### Application Settings
+
+***
+
+
 Now that we have authentication setup on our Functions App, we will need to enter in some Application Settings that our Functions App C# code expects.  Back on the main page of your functions app, you can click on "Application settings" to find where to enter in these details.
 
 We have 4 values that our Function App code is using:
@@ -32,6 +47,11 @@ We have 4 values that our Function App code is using:
 * cosmosDBEndpoint - this isn't needed if you are using the connection string set in the 'myCosmosDB' in the first bullet.
 
 ![Function App - Application Settings](https://github.com/adamhockemeyer/Azure-Functions---CosmosDB-ResourceToken-Broker/blob/master/images/Functions-App-Settings.PNG)
+
+### Publish Code
+
+***
+
 
 Finally you can use the code in this repository to publish to your Functions App!  
 
