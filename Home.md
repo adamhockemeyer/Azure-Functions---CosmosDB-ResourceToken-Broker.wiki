@@ -4,6 +4,14 @@ Welcome to the repo!
 
 Head right over to the [Wiki](https://github.com/adamhockemeyer/Azure-Functions---CosmosDB-ResourceToken-Broker/wiki) for guide to get started!
 
+[1 - Create Cosmos DB Account](https://github.com/adamhockemeyer/Azure-Functions---CosmosDB-ResourceToken-Broker/wiki/1-Create-Cosmos-DB-Account)
+
+[2 - Create an Azure Function App with Authentication](https://github.com/adamhockemeyer/Azure-Functions---CosmosDB-ResourceToken-Broker/wiki/2-Create-an-Azure-Function-App-with-Authentication-Authorization)
+
+[3 - Test with Postman](https://github.com/adamhockemeyer/Azure-Functions---CosmosDB-ResourceToken-Broker/wiki/3-Testing-with-Postman)
+
+[4 - Cosmos DB Repository Class](https://github.com/adamhockemeyer/Azure-Functions---CosmosDB-ResourceToken-Broker/wiki/4-Cosmos-DB-Repository-Class)
+
 ### Introduction
 
 ***
