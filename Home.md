@@ -12,6 +12,10 @@ Head right over to the [Wiki](https://github.com/adamhockemeyer/Azure-Functions-
 
 [4 - Cosmos DB Repository Class](https://github.com/adamhockemeyer/Azure-Functions---CosmosDB-ResourceToken-Broker/wiki/4-Cosmos-DB-Repository-Class)
 
+[5- Cosmos DB Users, Permissions, Partition Keys](https://github.com/adamhockemeyer/Azure-Functions---CosmosDB-ResourceToken-Broker/wiki/5-Cosmos-DB-Users,-Permissions,-Partition-Keys)
+
+[6-View Cosmos DB SQL Query](https://github.com/adamhockemeyer/Azure-Functions---CosmosDB-ResourceToken-Broker/wiki/6-View-Cosmos-DB-SQL-Query)
+
 ### Introduction
 
 ***
