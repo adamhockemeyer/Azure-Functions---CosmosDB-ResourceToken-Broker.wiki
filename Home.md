@@ -1,4 +1,4 @@
-# Using Azure Functions as a ResourceToken Broker for Cosmos DB
+# Using Azure Functions as a Resource Token Broker for Cosmos DB
 
 Welcome to the repo!
 
