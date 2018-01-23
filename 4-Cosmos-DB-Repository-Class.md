@@ -53,7 +53,7 @@ repo.AuthKeyOrResourceToken(resourceToken);
 CosmosDBRepository.Instance.AuthKeyOrResourceToken(resourceToken);
 ```
 
-Finally, if you are using the Repository and following along with this example, you will need to set the Partition Key to help out the repository when working with Cosmos DB.  Partition Keys are an important topic and can be referenced at the [https://docs.microsoft.com/en-us/azure/cosmos-db/sql-api-partition-data](official docs).  In short, partition keys are used to help your application scale and reach massive throughput with reads/writes, data in a specific partition key is limited to 10GB (so pick your partition key wisely), and a partition key can be used in a permission to restrict a users access to only their partition or group of partitions.
+Finally, if you are using the Repository and following along with this example, you will need to set the Partition Key to help out the repository when working with Cosmos DB.  Partition Keys are an important topic and can be referenced at the [official docs](https://docs.microsoft.com/en-us/azure/cosmos-db/sql-api-partition-data).  In short, partition keys are used to help your application scale and reach massive throughput with reads/writes, data in a specific partition key is limited to 10GB (so pick your partition key wisely), and a partition key can be used in a permission to restrict a users access to only their partition or group of partitions.
 
 For reference, this is what the properties of the permission look like that gets created by the resource broker function.
 
