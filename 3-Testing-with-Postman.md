@@ -6,6 +6,9 @@ It should be noted that typically a client sdk such as the [Microsoft.Azure.Mobi
 
 ### Login
 
+***
+
+
 To be able to login to our functions that we previously added authentication to, we can open a browser and type the following into the url:
 * https://{function-url}/.auth/login/{provider}
 
@@ -30,11 +33,14 @@ You will want to copy authenticationToken and pass it in the header of our Postm
 
 ### Get the Authentication Token
 
+***
+
 Now that you have your authentication token, you can use this to call resources that have been protected in Azure using the "Authentication\Authorization" page that we saw in the setup of our Function App.
 
 By using the "Authentication\Authorization", we need to pass this token a certain way in order for the pipeline to detect that the request has been authenticated.  Azure uses a plain header (read: not Authentication header) called key "x-zumo-auth" along with the value of the decoded token (starting with "ey") as described above.
 
-### Get Details with the Token
+
+
 
 With Postman, we can setup the header, and call /.auth/me, another special url that is setup since we have enabled the "Authentication\Authorization".  This url will give additional information and claims about you as the user logged in.
 
@@ -42,11 +48,17 @@ We want a piece of this information in our ResourceTokenBroker function app code
 
 ![Postman Auth Details](https://github.com/adamhockemeyer/Azure-Functions---CosmosDB-ResourceToken-Broker/blob/master/images/1-Postman-Auth-Me.PNG)
 
+### Get Details with the Token
+
+***
+
 If we scroll towards the bottom of the JSON result, you will see a property of "user_id" and the value will most likely be your email address.  This is what the code in the Functions App will call to get the user_id of the current user requesting access for a resource token.
 
 ![Postman Auth User ID](https://github.com/adamhockemeyer/Azure-Functions---CosmosDB-ResourceToken-Broker/blob/master/images/1-Postman-Auth-Me-UserId.PNG)
 
 ### Get Cosmos DB Resource Token
+
+***
 
 Finally!  We can use the authentication token we received from login in to call our "CosmosDBResourceToken" function which returns us a resource token that the client app can then use to make calls to Cosmos DB directly.
 
